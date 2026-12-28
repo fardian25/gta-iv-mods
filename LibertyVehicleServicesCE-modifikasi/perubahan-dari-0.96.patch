@@ -1,0 +1,235 @@
+--- a/LibertyVehicleServicesCE.CS
++++ b/LibertyVehicleServicesCE.CS
+@@ -3906,2 +3906,9 @@
+ 
++        // [Jual mobil] Added for the user: sell a registered vehicle at a registration point.
++        // Settings in [Ownership]: SellVehicles, SellValueMultiplier, SellDamageAffectsPrice.
++        private bool sellVehiclesEnabled = true;
++        private float sellValueMultiplier = 0.50f;
++        private bool sellDamageAffectsPrice = true;
++        private bool sellConfirmPending = false;
++
+         private float fuelPricePerGallon = 3.30f;
+@@ -5229,2 +5236,3 @@
+             registrationInsuranceOnlyMode = false;
++            sellConfirmPending = false; // [Jual mobil]
+ 
+@@ -5385,2 +5393,3 @@
+             {
++                sellConfirmPending = false; // [Jual mobil]
+                 selectedIndex--;
+@@ -5391,2 +5400,3 @@
+             {
++                sellConfirmPending = false; // [Jual mobil]
+                 selectedIndex++;
+@@ -5397,2 +5407,15 @@
+             string action = selectedIndex >= 0 && selectedIndex < actions.Count ? actions[selectedIndex] : "close";
++            // [Jual mobil] Selling asks for a second press of Select before it happens.
++            if (key == keySelect && action == "sell")
++            {
++                if (!sellConfirmPending)
++                {
++                    sellConfirmPending = true;
++                    return;
++                }
++                sellConfirmPending = false;
++                ConfirmSellRegisteredVehicle();
++                return;
++            }
++            if (key == keySelect) sellConfirmPending = false;
+             if ((key == keyLeft || key == keyRight) && action == "toggle_insurance")
+@@ -5611,2 +5634,3 @@
+                     if (owned.Registered) actions.Add(IsCustomPlateServiceProbablyAvailable() ? "plate_current" : "plate_unavailable");
++                    if (owned.Registered && sellVehiclesEnabled) actions.Add("sell"); // [Jual mobil]
+                 }
+@@ -6140,2 +6164,124 @@
+ 
++        // [Jual mobil] The sale price is a share of the vehicle's LVS value; with SellDamageAffectsPrice a damaged
++        // vehicle gets less, down to half of that share when its body or engine health is at zero.
++        private int GetVehicleSalePrice(Vehicle v, string model)
++        {
++            int baseValue = GetVehicleBaseValue(model);
++            float factor = 1.0f;
++            if (sellDamageAffectsPrice && IsValidVehicle(v))
++            {
++                float body = 1000.0f;
++                float engine = 1000.0f;
++                try { body = (float)v.Health; } catch { }
++                try { engine = (float)v.EngineHealth; } catch { }
++                float condition = Math.Max(0.0f, Math.Min(1.0f, Math.Min(body, engine) / 1000.0f));
++                factor = 0.5f + 0.5f * condition;
++            }
++            int price = (int)Math.Round(baseValue * sellValueMultiplier * factor / 10.0f) * 10;
++            return Math.Max(0, price);
++        }
++
++        // [Jual mobil] True when a ped sits in the driver seat or in one of the passenger seats the vehicle has.
++        private bool IsAnyoneInVehicleForSale(Vehicle v)
++        {
++            if (!IsValidVehicle(v)) return false;
++            bool? driver = IsDriverSeatOccupied(v);
++            bool occupied = driver == true;
++            int seats = 3;
++            try
++            {
++                PropertyInfo pp = v.GetType().GetProperty("PassengerSeats");
++                if (pp != null) seats = Convert.ToInt32(pp.GetValue(v, null));
++            }
++            catch { }
++            seats = Math.Max(0, Math.Min(8, seats));
++            try
++            {
++                MethodInfo m = v.GetType().GetMethod("GetPedOnSeat");
++                ParameterInfo[] ps = m == null ? null : m.GetParameters();
++                if (ps != null && ps.Length == 1 && ps[0].ParameterType.IsEnum)
++                {
++                    for (int i = 0; i < seats; i++)
++                    {
++                        object seat;
++                        try { seat = Enum.ToObject(ps[0].ParameterType, i); } catch { continue; }
++                        try
++                        {
++                            Ped p = m.Invoke(v, new object[] { seat }) as Ped;
++                            if (p != null && p.Exists()) occupied = true;
++                        }
++                        catch { }
++                    }
++                }
++            }
++            catch { }
++            return occupied;
++        }
++
++        // [Jual mobil] Sells the registered vehicle the menu was opened for: the record is removed first so the
++        // ownership update cannot restore the vehicle, then the vehicle is deleted and the money paid.
++        private void ConfirmSellRegisteredVehicle()
++        {
++            Vehicle v = activeRegistrationVehicle;
++            OwnedVehicleRecord rec = activeRegistrationOwnedRecord;
++            if (rec == null && IsValidVehicle(v)) rec = FindOwnedRecordForVehicle(v);
++            if (!IsValidVehicle(v) || rec == null || !rec.Registered)
++            {
++                Notify("No registered vehicle here to sell.");
++                Log("Sale refused: no registered vehicle at the point.");
++                return;
++            }
++            if (IsVehicleDead(v))
++            {
++                Notify("This vehicle is wrecked and cannot be sold.");
++                Log("Sale refused: vehicle wrecked. Vehicle=" + rec.Id + ".");
++                return;
++            }
++            if (Player.WantedLevel > 0)
++            {
++                Notify("Lose the wanted level first.");
++                Log("Sale refused: wanted level.");
++                return;
++            }
++            if (IsAnyoneInVehicleForSale(v))
++            {
++                Notify("Nobody may be inside the vehicle when it is sold.");
++                Log("Sale refused: vehicle occupied. Vehicle=" + rec.Id + ".");
++                return;
++            }
++
++            string model = rec.ModelName == null || rec.ModelName.Length == 0 ? activeRegistrationModelName : rec.ModelName;
++            int price = GetVehicleSalePrice(v, model);
++            string name = GetVehicleDisplayName(model);
++
++            if (rec.BlipRef != null)
++            {
++                RemoveBlipSafe(rec.BlipRef, "owned vehicle blip " + rec.Id);
++                rec.BlipRef = null;
++                rec.BlipIsFallback = false;
++            }
++            if (customPlateTarget == rec) customPlateTarget = null;
++            ownedVehicles.Remove(rec);
++            ownedVehiclesDirty = true;
++            SaveOwnedVehicles();
++
++            lastPlayerVehicle = null;
++            lastPlayerVehicleHandle = 0;
++            try { Function.Call("FREEZE_CAR_POSITION", v, false); } catch { }
++            DeleteVehicleSafe(v, "sold vehicle " + rec.Id);
++            bool deleted = !IsValidVehicle(v);
++            if (!deleted)
++            {
++                try { Function.Call("MARK_CAR_AS_NO_LONGER_NEEDED", v); } catch { }
++            }
++
++            Player.Money += price;
++            activeRegistrationVehicle = null;
++            activeRegistrationOwnedRecord = null;
++            activeRegistrationModelName = "";
++            Notify(name + " sold for $" + price.ToString() + ".");
++            Log("Vehicle sold. Point=" + (activeRegistrationPoint == null ? "unknown" : activeRegistrationPoint.Id) + ", Vehicle=" + rec.Id + ", Model=" + model + ", Price=$" + price.ToString() + ", Deleted=" + deleted.ToString() + ".");
++            CloseMenu(false);
++        }
++
+         private void TryRecoverDestroyedVehicle()
+@@ -7502,2 +7648,3 @@
+                     }
++                    if (TryReleaseDistantOwnedVehicle(rec, v)) continue; // [Lepas mobil jauh]
+                     if (EnsureOwnedVehicleGroundedIfFloating(rec, v)) continue;
+@@ -7542,2 +7689,44 @@
+ 
++        // [Lepas mobil jauh] Mobil terdaftar yang dimunculkan LVS ditandai mobil misi, jadi modelnya tidak pernah keluar dari
++        // memori dan jatah model lalu lintas habis (Taxi Bug). Mobil yang jauh disimpan keadaannya lalu dihapus; LVS
++        // memunculkannya lagi di posisi yang sama saat pemain kembali dalam OwnedVehicleRestoreRadius.
++        private const float OwnedVehicleReleaseRadius = 250.0f;
++
++        private bool TryReleaseDistantOwnedVehicle(OwnedVehicleRecord rec, Vehicle v)
++        {
++            float x; float y; float z;
++            if (!IsPlayerValid() || !TryGetVehiclePosition(v, out x, out y, out z)) return false;
++            Vector3 p;
++            try { p = Player.Character.Position; } catch { return false; }
++            float dx = p.X - x; float dy = p.Y - y;
++            if (dx * dx + dy * dy < OwnedVehicleReleaseRadius * OwnedVehicleReleaseRadius) return false;
++            if (IsBlockingScanProtectedVehicle(v)) return false; // sedang atau terakhir dikendarai
++            if (IsOwnedVehicleGroundSettlePending(rec) || IsMissionActiveSafe()) return false;
++            try
++            {
++                Vehicle personal = AppDomain.CurrentDomain.GetData("KendaraanPribadi.Kendaraan") as Vehicle; // tombol F9
++                if (personal != null && IsSameVehicle(v, personal)) return false;
++            }
++            catch { }
++            bool? driver = IsDriverSeatOccupied(v);
++            if (!driver.HasValue || driver.Value) return false;
++            int seats = 0; try { seats = v.PassengerSeats; } catch { }
++            for (int seat = 0; seat < seats; seat++)
++            {
++                try { if (!Function.Call<bool>("IS_CAR_PASSENGER_SEAT_FREE", v, seat)) return false; } catch { }
++            }
++
++            CaptureVehicleState(v, rec);
++            ClearOwnedVehicleBlip(rec, "owned vehicle blip " + rec.Id);
++            DeleteVehicleSafe(v, "distant owned vehicle " + rec.Id);
++            if (IsValidVehicle(v)) return false;
++            rec.VehicleRef = null;
++            rec.WorldHandle = 0;
++            rec.MaterialisePrepareUntilTick = 0;
++            rec.MaterialiseRetryUntilTick = 0;
++            ownedVehiclesDirty = true;
++            Log("Released distant owned vehicle " + rec.Id + " model=" + rec.ModelName + ".");
++            return true;
++        }
++
+         private void ScheduleOwnedVehicleGroundSettle(OwnedVehicleRecord rec, Vehicle v, string reason)
+@@ -8246,2 +8435,10 @@
+                 }
++                else if (action == "sell") // [Jual mobil]
++                {
++                    string sellModel = owned == null || owned.ModelName == null || owned.ModelName.Length == 0 ? model : owned.ModelName;
++                    int sellPrice = GetVehicleSalePrice(activeRegistrationVehicle, sellModel);
++                    if (sellConfirmPending) lines.Add("Confirm: sell " + GetVehicleDisplayName(sellModel) + " for $" + sellPrice.ToString() + "? Press " + KeyLabel(keySelect) + " again");
++                    else lines.Add("Sell " + GetVehicleDisplayName(sellModel) + ": $" + sellPrice.ToString());
++                    selectable.Add(true);
++                }
+                 else if (action == "recover")
+@@ -10485,2 +10682,5 @@
+                 else if (k == "customplatemaxlength") customPlateMaxLength = Math.Max(1, Math.Min(CustomPlateAbsoluteMaxLength, ReadInt(value, customPlateMaxLength)));
++                else if (k == "sellvehicles") sellVehiclesEnabled = ReadBool(value, sellVehiclesEnabled); // [Jual mobil]
++                else if (k == "sellvaluemultiplier") sellValueMultiplier = Math.Max(0.0f, Math.Min(2.0f, ReadFloat(value, sellValueMultiplier))); // [Jual mobil]
++                else if (k == "selldamageaffectsprice") sellDamageAffectsPrice = ReadBool(value, sellDamageAffectsPrice); // [Jual mobil]
+                 return;

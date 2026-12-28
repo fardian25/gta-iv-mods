@@ -1,0 +1,29 @@
+KameraMobil - kamera belakang mobil yang lebih tinggi dan lebih menunduk
+=======================================================================
+
+File:
+  scripts\KameraMobil.net.dll   script-nya (sudah dikompilasi)
+  scripts\KameraMobil.ini       pengaturan
+  Sumber script: src\KameraMobil.cs
+
+Cara pakai:
+  - Otomatis aktif setiap kali Niko mengendarai mobil.
+  - Jarak kamera tetap pakai tombol ganti kamera game (dekat / sedang / jauh).
+    Sudut ini paling mirip contoh screenshot di jarak SEDANG.
+  - Mouse tetap bisa dipakai melihat sekeliling. Setelah mouse diam 1,5 detik,
+    kamera kembali pelan-pelan ke sudut ini.
+  - F10 = matikan / nyalakan (untuk membandingkan dengan kamera asli game).
+  - Tidak mengubah kamera orang pertama, kamera sinematik, motor, helikopter, kapal.
+
+Mengatur (KameraMobil.ini):
+  Kemiringan=-12        makin negatif = kamera makin tinggi dan menunduk
+                        (kamera asli game kira-kira -4; coba -10 sampai -16)
+  JedaSetelahMouse=1.5  detik menunggu setelah mouse dilepas
+  KecepatanKembali=20   derajat per detik saat kamera kembali
+  TombolOnOff=F10
+  TampilkanPesan=true   pesan di layar saat F10 ditekan
+  Aktif=true            false = mati sejak game dibuka
+  Log=false             true = tulis catatan diagnosa ke scripts\KameraMobil.log
+  Setelah mengubah file ini saat game jalan, tekan F10 dua kali.
+
+Mencopot: hapus KameraMobil.net.dll dan KameraMobil.ini dari folder scripts.

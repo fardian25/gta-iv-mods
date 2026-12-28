@@ -1,0 +1,73 @@
+CAR CONTROLLER - CARA PAKAI
+
+F5 membuka dan menutup menu. Menu berlaku untuk mobil yang dinaiki, atau mobil kosong
+terdekat (sampai 7 meter) kalau Niko sedang jalan kaki. Mod ini hanya untuk mobil, termasuk van,
+truk, dan bus. Saat Niko naik (atau berdiri di dekat) motor, kapal, atau helikopter, F5 dan semua tombolnya tidak bereaksi.
+
+DI DALAM MENU
+  Panah atas/bawah     pilih baris
+  Panah kiri/kanan     pindah halaman (Kontrol, Senjata, Handling, Tombol, Pengaturan)
+  Enter                jalankan / pilih / ganti
+  Backspace atau Esc   tutup menu
+  Delete               kosongkan tombol (di halaman Tombol)
+
+TOMBOL BAWAAN (bisa diganti di halaman Tombol)
+  U   kap mesin                J   bagasi
+  I   pintu depan kiri         O   pintu depan kanan
+  K   pintu belakang kiri      L   pintu belakang kanan
+  N   jendela depan kiri       M   jendela depan kanan
+  ,   jendela belakang kiri    .   jendela belakang kanan
+  [   sein kiri                ]   sein kanan
+  \   lampu hazard             Y   simpan / ambil senjata
+
+  Tekan tombol yang sama sekali lagi untuk menutup atau mematikan.
+
+SENJATA DI BAGASI
+  Turun dari mobil dan berdiri di dekat bagasinya, lalu tekan Y:
+    memegang senjata    senjata itu disimpan di bagasi
+    tangan kosong       senjata yang terakhir disimpan diambil lagi
+  Untuk memilih senjata tertentu, buka halaman Senjata di menu, pilih, lalu tekan Enter.
+
+  Letak bagasi mengikuti mesinnya:
+    mesin depan               bagasi di belakang
+    mesin tengah / belakang   bagasi di depan (Infernus, Turismo, Comet, Perennial2)
+
+  - Satu bagasi muat 6 senjata. Pelurunya ikut tersimpan.
+  - Bagasi dibuka dan ditutup sendiri. Kalau sudah kamu buka sebelumnya, bagasi dibiarkan terbuka.
+  - Kalau Niko sudah membawa senjata sejenis, senjata lama itu ditukar masuk ke bagasi.
+  - Isi bagasi tetap ada setelah game ditutup, selama mobilnya masih ada di tempat terakhirnya
+    (misalnya di tempat parkir rumah). Kalau mobilnya hancur, isinya hilang.
+  - Tiga mobil terakhir yang diisi dijaga supaya tidak dihapus game saat ditinggal.
+  - Di van, bagasinya adalah kedua pintu belakang.
+  - Kalau Niko sedang memegang HP, simpan dulu HP-nya.
+  - Kendaraan tanpa bagasi atau pintu belakang yang bisa dibuka tidak bisa dipakai menyimpan.
+
+MENGGANTI TOMBOL
+  Buka halaman Tombol, pilih aksinya, tekan Enter, lalu tekan tombol baru. Kalau tombol itu
+  sudah dipakai aksi lain, tombolnya dipindah dan menu memberi tahu. Kalau dipakai game,
+  Kendaraan Pribadi, atau Derek Mobil, menu memberi peringatan. Saat merekam tombol, mod lain
+  tetap bereaksi pada tombol yang ditekan (misalnya F9 mendaftarkan kendaraan pribadi).
+
+HANDLING
+  Biasa   handling asli mobil
+  Grip    ban lebih menggigit dan rem lebih kuat
+  Drift   ekor mobil mudah dilempar; pancing dengan rem tangan, lalu balas setirnya.
+          Terasa di mobil penggerak belakang dan 4x4; di mobil penggerak depan hampir tidak.
+  Hanya berlaku untuk mobil itu, bukan untuk mobil lain di jalan, dan kembali ke Biasa setelah
+  game ditutup. Truk dan bus juga bisa memakai mode ini.
+
+YANG PERLU DIKETAHUI
+  - Kalau Niko duduk di kursi supir, pintu depan kiri ditutup sendiri oleh Niko setelah sekitar
+    5 detik. Itu perilaku asli game. Pintu lain tetap terbuka.
+  - Mobil dua pintu hanya punya jendela depan yang bisa dibuka. Jendela yang sudah pecah dan
+    pintu yang sudah lepas juga tidak bisa digerakkan.
+  - Sein kiri/kanan mati sendiri setelah mobil selesai berbelok (bisa dimatikan di Pengaturan).
+  - Selama HP Niko di tangan, tombol aksi diabaikan supaya tidak bentrok saat mengetik nomor.
+
+FILE
+  scripts\CarController.net.dll   mod-nya
+  scripts\CarController.ini       tombol dan pengaturan (dibuat otomatis)
+  scripts\CarController.senjata.txt   isi bagasi (dibuat otomatis)
+  scripts\CarController.log       hanya muncul kalau ada masalah
+  Menghapus mod: hapus file-file itu dan file panduan ini.
+  Sumbernya: src

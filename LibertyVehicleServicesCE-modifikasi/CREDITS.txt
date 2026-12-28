@@ -1,0 +1,54 @@
+Liberty Vehicle Services CE - Credits
+====================================
+
+Author
+------
+
+ekzestean
+
+
+Optional compatibility
+----------------------
+
+LibertyCityPlates
+- Optional compatibility target for licence plate persistence/integration.
+- This mod does not include LibertyCityPlates files.
+- CP - Ash_735 are the authors of the LCP mod.
+- Liberty Vehicle Services CE only provides optional compatibility with it.
+
+
+Reference material
+------------------
+
+Fuel station coordinate reference:
+GTA-IV-Realistic-Fuel-Mod by Gemei
+https://github.com/Gemei/GTA-IV-Realistic-Fuel-Mod
+
+Based on Ultimate Fuel Script / Realistic Fuel Script by Pedro Rodrigues and Sandakelum.
+Additional location contributor credited by that project: yoshiko.
+
+Liberty Vehicle Services CE uses the station coordinate reference only.
+It does not include GTA-IV-Realistic-Fuel-Mod files, scripts, sounds, binaries,
+UI, fuel logic, vehicle fuel tables or emergency fuel service assets.
+
+
+Recommended/tested environment
+------------------------------
+
+FusionFix
+- Recommended baseline.
+
+ScriptHook / ScriptHookDotNet
+- Required scripting infrastructure.
+
+This mod does not include FusionFix, ScriptHook or ScriptHookDotNet files.
+
+
+Original game
+-------------
+
+Grand Theft Auto IV and Grand Theft Auto IV: Complete Edition are the property
+of Rockstar Games / Take-Two Interactive.
+
+This is an unofficial fan-made modification. It is not endorsed by, sponsored
+by, or affiliated with Rockstar Games or Take-Two Interactive.

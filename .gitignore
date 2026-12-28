@@ -1,0 +1,14 @@
+# kunci dan file game, jangan pernah diunggah
+*.key
+*.rpf
+*.img
+*.wft
+*.wtd
+*.ivaud
+*.dat15
+*.dat16
+__pycache__/
+# data permainan pribadi
+*.log
+*.owned.ini
+CarController.senjata.txt

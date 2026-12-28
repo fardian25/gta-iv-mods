@@ -1,0 +1,41 @@
+KENDARAAN PRIBADI - script untuk GTA IV (ScriptHookDotNet)
+===========================================================
+
+Cara pakai:
+- Naik ke kendaraan (mobil, motor, perahu, helikopter) lalu tekan F9.
+  Kendaraan itu sekarang kendaraan pribadi Niko.
+- Tekan F9 lagi di kendaraan yang sama untuk melepas pendaftarannya.
+- Tekan F9 di kendaraan lain untuk memindahkan pendaftaran ke kendaraan itu.
+  Kendaraan pribadi yang lama dikembalikan ke game.
+- Hanya ada satu kendaraan pribadi sekaligus.
+
+Fungsi:
+- Kendaraan pribadi tidak hilang (despawn), walaupun Niko naik kendaraan
+  lain atau pergi jauh, juga selama misi.
+- Selama Niko di luar kendaraan pribadi, ada penanda di minimap dan peta
+  bernama "Kendaraan Saya". Selama misi penandanya disembunyikan.
+- Kendaraan lain yang Niko kendarai tidak disentuh sama sekali.
+- Kalau kendaraan pribadi hancur atau tenggelam, pendaftarannya lepas dan
+  muncul pesan "Kendaraan pribadi Anda hancur."
+- Kendaraan pribadi tetap bisa hilang kalau dihapus oleh misi, atau saat
+  memuat save (game menghapus semua kendaraan milik script saat memuat
+  save). Daftarkan lagi dengan F9.
+
+Pengaturan (KendaraanPribadi.ini, buka dengan Notepad):
+  TombolDaftar   = tombol untuk mendaftarkan/melepas, misalnya F9, F7, F8 (F10 dipakai DerekMobil)
+  NamaPenanda    = nama di legenda peta
+  WarnaPenanda   = White, DarkRed, DarkGreen, Cyan, Grey, Yellow, Orange,
+                   Purple, Green, Red, LightRed, LightOrange, DarkTurquoise,
+                   Turquoise, LightYellow
+  IkonPenanda    = kosong untuk titik biasa; atau misalnya Building_Garage,
+                   Misc_CopCar, Misc_Objective
+  UkuranPenanda  = 1.0 normal; 0.8 lebih kecil; 1.2 lebih besar
+  TampilkanPesan = true/false, pesan saat kendaraan pribadi hancur/hilang
+                   (pesan saat menekan F9 selalu tampil)
+
+File: scripts\KendaraanPribadi.net.dll (sudah dikompilasi) dan KendaraanPribadi.ini.
+Sumber script: src\KendaraanPribadi.cs
+(jangan taruh file .cs di folder scripts: game akan memuat script ini dua kali).
+
+Mencabut script: hapus KendaraanPribadi.net.dll dari folder scripts.
+Kalau script tidak jalan, lihat ScriptHookDotNet.log di folder game.

@@ -1,0 +1,32 @@
+DEREK MOBIL - script truk derek untuk GTA IV
+=============================================
+
+Truk derek memakai truk FLATBED bawaan game (truk bak datar). Flatbed kadang
+muncul di jalan (sekitar proyek bangunan), atau bisa dimunculkan lewat trainer
+(F11, nama model: flatbed). Supaya truknya tidak hilang, daftarkan saja sebagai
+kendaraan pribadi (F9) atau lewat LVS.
+
+Cara pakai:
+1. Setir Flatbed, mundurkan sampai bak belakangnya dekat mobil yang mau diderek
+   (paling jauh 7 meter dari ujung belakang truk, kira-kira lurus di belakangnya).
+2. Berhenti, lalu tekan F10. Mobil ditarik naik ke atas bak (sekitar 4 detik).
+3. Jalan seperti biasa. Mobil menempel di atas bak dan tidak bisa jatuh.
+4. Di tujuan, berhenti lalu tekan F10 lagi. Mobil diturunkan di belakang truk.
+   Pastikan ada ruang kosong di belakang truk.
+
+Yang bisa diderek: mobil, van, dan motor yang kosong (tidak ada orang di dalam),
+panjangnya sampai 6,2 meter. Mobil rusak atau terbalik juga bisa; di atas bak
+posisinya diluruskan. Helikopter, kapal, kereta, bus, dan truk besar tidak bisa.
+
+Truk dan mobil yang sedang diangkut tidak hilang walaupun Niko turun dan pergi.
+Setelah diturunkan, mobil biasa dikembalikan ke game seperti mobil jalanan lain.
+Mobil milik Anda (LVS atau kendaraan pribadi F9) tetap aman seperti sebelumnya.
+Semua kendaraan script tetap hilang saat memuat save (sifat bawaan game).
+
+Pengaturan ada di DerekMobil.ini (tombol, jarak, lama animasi, pesan).
+
+File: scripts\DerekMobil.net.dll (sudah dikompilasi) dan DerekMobil.ini.
+Sumber script: src\DerekMobil.cs
+(jangan taruh file .cs di folder scripts: script akan berjalan dua kali).
+
+Mencabut script: hapus DerekMobil.net.dll dan DerekMobil.ini dari folder scripts.
